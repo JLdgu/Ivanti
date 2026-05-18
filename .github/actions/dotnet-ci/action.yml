@@ -1,0 +1,34 @@
+name: Dotnet CI Composite
+description: Composite action to run common .NET CI steps (checkout, setup, restore, build, test).
+runs:
+  using: composite
+  steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+
+    - name: Restore dependencies
+      shell: pwsh
+      run: dotnet restore
+
+    - name: Build
+      shell: pwsh
+      run: dotnet build --no-restore
+
+    - name: Test
+      env:
+        TEST_CONNECTION_STRING: ${{ secrets.TEST_CONNECTION_STRING }}
+        TEST_TENANT_URL: ${{ secrets.TEST_TENANT_URL }}
+        TEST_REST_API_KEY: ${{ secrets.TEST_REST_API_KEY }}
+      shell: pwsh 
+      run: dotnet run --no-build --verbosity normal
+
+inputs:
+  dotnet-version:
+    description: '.NET SDK version to install'
+    required: false
+    default: '10.0.x'

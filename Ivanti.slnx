@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/actions/" />
+  <Folder Name="/.github/actions/dotnet-ci/">
+    <File Path=".github/actions/dotnet-ci/action.yml" />
+  </Folder>
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/push_pull.yml" />
+  </Folder>
+  <Project Path="Ivanti.csproj" />
+</Solution>
