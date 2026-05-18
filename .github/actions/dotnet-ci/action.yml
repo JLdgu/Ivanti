@@ -9,6 +9,12 @@ inputs:
   test-variable:
     description: 'Test Environment Variable'
     required: true
+  Test-Tenant-URL:
+    description: 'Test Tenant URL'
+    required: true
+  Test-REST-API-Key:
+    description: 'Test REST API Key'
+    required: true
 
 runs:
   using: composite
@@ -33,5 +39,7 @@ runs:
       shell: pwsh 
       env:
         TEST_ENVIRONMENT_VARIABLE: ${{ inputs.test-variable }}
+        TEST_TENANT_URL: ${{ inputs.Test-Tenant-URL }}
+        TEST_REST_API_KEY: ${{ inputs.Test-REST-API-Key }}
       run: dotnet run --no-build --verbosity normal
 

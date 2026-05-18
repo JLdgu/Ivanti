@@ -19,6 +19,8 @@ jobs:
       with:
         dotnet-version: 10.0.x
         test-variable: ${{ secrets.TEST_ENVIRONMENT_VARIABLE }}
+        Test-Tenant-URL: ${{ secrets.TEST_TENANT_URL }}
+        Test-REST-API-Key: ${{ secrets.TEST_REST_API_KEY }}
 
   automerge:
     needs: build
