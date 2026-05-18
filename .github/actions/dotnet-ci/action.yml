@@ -1,5 +1,15 @@
 name: Dotnet CI Composite
 description: Composite action to run common .NET CI steps (checkout, setup, restore, build, test).
+
+inputs:
+  dotnet-version:
+    description: '.NET SDK version to install'
+    required: false
+    default: '10.0.x'
+  test-variable:
+    description: 'Test Environment Variable'
+    required: true
+
 runs:
   using: composite
   steps:
@@ -20,15 +30,8 @@ runs:
       run: dotnet build --no-restore
 
     - name: Test
-      env:
-        TEST_CONNECTION_STRING: ${{ secrets.TEST_CONNECTION_STRING }}
-        TEST_TENANT_URL: ${{ secrets.TEST_TENANT_URL }}
-        TEST_REST_API_KEY: ${{ secrets.TEST_REST_API_KEY }}
       shell: pwsh 
+      env:
+        TEST_ENVIRONMENT_VARIABLE: ${{ inputs.test-variable }}
       run: dotnet run --no-build --verbosity normal
 
-inputs:
-  dotnet-version:
-    description: '.NET SDK version to install'
-    required: false
-    default: '10.0.x'

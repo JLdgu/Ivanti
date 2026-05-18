@@ -29,7 +29,7 @@ internal sealed class IvantiTests
             .AddEnvironmentVariables(prefix: "")          // For CI/CD  
             .Build();
         
-        string? apiKey = config["ActionsTestEnvironmentVariable"];
+        string? apiKey = config["TEST_ENVIRONMENT_VARIABLE"];
 
         await Assert.That(apiKey).IsNotNullOrEmpty();
         await Assert.That(apiKey).IsEqualTo("This is a secret");
