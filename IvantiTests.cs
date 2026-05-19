@@ -1,35 +1,14 @@
-﻿using Microsoft.Extensions.Configuration;
-using System.Net.Http.Headers;
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace Ivanti;
 
-internal sealed class IvantiTests
+internal sealed class IvantiTests : TestBase
 {
-    private readonly string _odataUrl;
-    private readonly HttpClient _httpClient = new();
-
-    internal IvantiTests()
-    {
-        IConfiguration config = new ConfigurationBuilder()
-            .AddUserSecrets<IvantiTests>(optional: true)  // For local dev
-            .AddEnvironmentVariables(prefix: "")          // For CI/CD  
-            .Build();
-        _odataUrl = $"https://{config["TEST_TENANT_URL"]}/api/odata/";
-        string? apiKey = config["TEST_REST_API_KEY"];
-        _httpClient.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", $"rest_api_key={apiKey}");
-        _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-    }
 
     [Test]
-    internal async Task Secrets()
+    internal async Task EnsureSecretsAreAccessableInGithubActions()
     {
-        IConfiguration config = new ConfigurationBuilder()
-            .AddUserSecrets<IvantiTests>(optional: true)  // For local dev
-            .AddEnvironmentVariables(prefix: "")          // For CI/CD  
-            .Build();
-        
-        string? apiKey = config["TEST_ENVIRONMENT_VARIABLE"];
+        string? apiKey = Config["TEST_ENVIRONMENT_VARIABLE"];
 
         await Assert.That(apiKey).IsNotNullOrEmpty();
         await Assert.That(apiKey).IsEqualTo("This is a secret");
@@ -39,10 +18,10 @@ internal sealed class IvantiTests
     internal async Task GetIncidentByNumber_ReturnsValidResponse()
     {
         // Arrange
-        string url = $"{_odataUrl}businessobject/incidents?$filter=IncidentNumber eq 1339884";
+        string url = $"{ODataUrl}businessobject/incidents?$filter=IncidentNumber eq 1339884";
 
         // Act
-        var response = await _httpClient.GetAsync(url);
+        var response = await HttpClient.GetAsync(url);
         Console.WriteLine(response.Content);
 
         // Assert

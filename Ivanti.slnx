@@ -7,5 +7,8 @@
   <Folder Name="/.github/workflows/">
     <File Path=".github/workflows/push_pull.yml" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Solution Items/SetUserSecrets.ps1" />
+  </Folder>
   <Project Path="Ivanti.csproj" />
 </Solution>
